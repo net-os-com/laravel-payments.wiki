@@ -1,1 +1,59 @@
-Welcome to the laravel-payments wiki!
+# Laravel Payments wiki
+
+`net-os/laravel-payments` is a PSP-agnostic layer for payments, invoices, tax and discount codes in multi-tenant Laravel apps. Stripe Connect is the first provider. Net OS is the reference host app.
+
+> [!WARNING]
+> Proof of concept. No automated tests, several skeleton drivers, and the API, config and schema may change. Read [Security and Limitations](Security-and-Limitations) before using it.
+
+## Pages
+
+| Page | What it covers |
+| --- | --- |
+| [Architecture](Architecture) | Layers, the `Payments` entry point, one manager per capability, how a driver is picked, diagrams. |
+| [Configuration](Configuration) | Every config key, env var and default; connections; the service provider; migrations. |
+| [Payment Context](Payment-Context) | `PaymentContext`, `CapabilitySourcesData` and its validation rule, `PaymentProfile` presets. |
+| [Accounts and Onboarding](Accounts-and-Onboarding) | Stripe Connect Accounts v2, account links, refresh and return, defaults and branding, account status and sync. |
+| [Checkout](Checkout) | `CreateCheckoutData`, line items, tax and discounts per source, invoices in Checkout, expiry, statuses. |
+| [Tax](Tax) | Stripe Tax vs the local rate table, inclusive tax rates on Stripe. |
+| [Discount Codes](Discount-Codes) | Promotion codes and coupons vs local codes, validation, statuses, redemption. |
+| [Invoices](Invoices) | Stripe invoices created in Checkout vs local invoices, numbering, credits. |
+| [Refunds](Refunds) | Refunding a direct charge, credits on local invoices. |
+| [Webhooks](Webhooks) | Route, signature verification, storage, job, events, Stripe event destinations, Stripe CLI. |
+| [Data Model](Data-Model) | Every table and column, central vs tenant, models and casts. |
+| [Extending](Extending) | Writing a driver or a new provider and registering it. |
+| [Host App Integration](Host-App-Integration) | What the app must build, with Net OS as worked example. |
+| [Security and Limitations](Security-and-Limitations) | Security notes, known limitations and suspected bugs, with file references. |
+| [Glossary](Glossary) | Terms used in the code and these pages. |
+
+## In one picture
+
+```mermaid
+flowchart LR
+    App[Host app] -->|PaymentContext| Facade[Payments facade]
+    Facade --> AM[AccountManager]
+    Facade --> CM[CheckoutManager]
+    Facade --> RM[RefundManager]
+    Facade --> IM[InvoiceManager]
+    Facade --> TM[TaxManager]
+    Facade --> DM[DiscountCodeManager]
+    Facade --> WM[WebhookManager]
+    AM --> SA[StripeAccountDriver]
+    CM --> SC[StripeCheckoutDriver]
+    RM --> SR[StripeRefundDriver]
+    IM --> SI[StripeInvoiceDriver]
+    IM --> LI[LocalInvoiceDriver]
+    TM --> ST[StripeTaxDriver]
+    TM --> LT[LocalTaxDriver]
+    DM --> SD[StripeDiscountCodeDriver]
+    DM --> LD[LocalDiscountCodeDriver]
+    WM --> SW[StripeWebhookDriver]
+    SA & SC & SR & SI & SD --> Stripe[(Stripe API)]
+    LI & LT & LD --> DB[(Tenant DB)]
+```
+
+## Where to start
+
+1. Install and configure: [Configuration](Configuration).
+2. Implement `ResolvesPaymentContext` and `ProvidesIssuer`: [Host App Integration](Host-App-Integration).
+3. Connect an account: [Accounts and Onboarding](Accounts-and-Onboarding).
+4. Take a payment: [Checkout](Checkout), then [Webhooks](Webhooks).

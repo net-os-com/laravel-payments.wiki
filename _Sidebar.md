@@ -1,0 +1,20 @@
+**laravel-payments**
+
+- [Home](Home)
+- [Architecture](Architecture)
+- [Configuration](Configuration)
+- [Payment Context](Payment-Context)
+- [Accounts and Onboarding](Accounts-and-Onboarding)
+- [Checkout](Checkout)
+- [Tax](Tax)
+- [Discount Codes](Discount-Codes)
+- [Invoices](Invoices)
+- [Refunds](Refunds)
+- [Webhooks](Webhooks)
+- [Data Model](Data-Model)
+- [Extending](Extending)
+- [Host App Integration](Host-App-Integration)
+- [Security and Limitations](Security-and-Limitations)
+- [Glossary](Glossary)
+
+[Repository](https://github.com/net-os-com/laravel-payments) · [README](https://github.com/net-os-com/laravel-payments#readme)
