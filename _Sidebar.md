@@ -15,6 +15,7 @@
 - [Extending](Extending)
 - [Host App Integration](Host-App-Integration)
 - [Security and Limitations](Security-and-Limitations)
+- [Testing](Testing)
 - [Glossary](Glossary)
 
 [Repository](https://github.com/net-os-com/laravel-payments) · [README](https://github.com/net-os-com/laravel-payments#readme)
